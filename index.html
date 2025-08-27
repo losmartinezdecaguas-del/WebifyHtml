@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batcomputer Interface</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="batman-logo">
+                <img src="assets/batman-logo.svg" alt="Batman Logo">
+            </div>
+            <div class="loading-text">INITIALIZING BATCOMPUTER...</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Interface -->
+    <div id="login-container" class="login-container hidden">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="batman-logo-small">
+                    <img src="assets/batman-logo.svg" alt="Batman Logo">
+                </div>
+                <h1 class="login-title">SECURITY CLEARANCE REQUIRED</h1>
+                <p class="login-subtitle">Access Batcomputer Systems</p>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Agent Identifier</label>
+                    <input type="text" id="username" name="username" class="form-input" placeholder="Enter agent ID" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Security Code</label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter security code" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clearance" class="form-label">Clearance Level</label>
+                    <select id="clearance" name="clearance" class="form-select" required>
+                        <option value="">Select clearance level</option>
+                        <option value="delta">Delta - Basic Access</option>
+                        <option value="gamma">Gamma - Standard Access</option>
+                        <option value="beta">Beta - Advanced Access</option>
+                        <option value="alpha">Alpha - Maximum Access</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-button">
+                    <span class="button-text">AUTHENTICATE</span>
+                    <i data-lucide="arrow-right" class="button-icon"></i>
+                </button>
+                
+                <div id="login-error" class="login-error hidden"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard-container" class="dashboard-container hidden">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="batman-logo-header">
+                    <img src="assets/batman-logo.svg" alt="Batman Logo">
+                </div>
+                <div class="header-info">
+                    <h1 class="header-title">BATCOMPUTER INTERFACE</h1>
+                    <div class="header-status">
+                        <span class="status-indicator"></span>
+                        <span class="status-text">SYSTEM OPERATIONAL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-details">
+                        <span id="user-name" class="user-name"></span>
+                        <span id="user-clearance" class="user-clearance"></span>
+                    </div>
+                    <button id="logout-button" class="logout-button">
+                        <i data-lucide="log-out"></i>
+                        LOGOUT
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <div class="nav-items">
+                <button class="nav-item active" data-module="overview">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item" data-module="surveillance" data-clearance="gamma">
+                    <i data-lucide="video"></i>
+                    <span>Surveillance</span>
+                </button>
+                <button class="nav-item" data-module="database" data-clearance="beta">
+                    <i data-lucide="database"></i>
+                    <span>Database</span>
+                </button>
+                <button class="nav-item" data-module="communications" data-clearance="alpha">
+                    <i data-lucide="radio"></i>
+                    <span>Communications</span>
+                </button>
+                <button class="nav-item" data-module="analytics" data-clearance="beta">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span>Analytics</span>
+                </button>
+                <button class="nav-item" data-module="security" data-clearance="alpha">
+                    <i data-lucide="shield"></i>
+                    <span>Security</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Module -->
+            <div id="overview-module" class="module active">
+                <div class="module-header">
+                    <h2 class="module-title">System Overview</h2>
+                    <div class="module-timestamp" id="current-time"></div>
+                </div>
+                
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3 class="card-title">System Status</h3>
+                            <i data-lucide="activity" class="card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span class="status-label">Main Systems</span>
+                                    <span class="status-value operational">OPERATIONAL</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Security Grid</span>
+                                    <span class="status-value operational">SECURE</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Power Level</span>
+                                    <span class="status-value">98%</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Network</span>
+                                    <span class="status-value operational">CONNECTED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Access Level</h3>
+                            <i data-lucide="shield-check" class="card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div id="clearance-display" class="clearance-display">
+                                <div class="clearance-badge">
+                                    <span id="clearance-level"></span>
+                                </div>
+                                <div class="clearance-modules">
+                                    <h4>Available Modules:</h4>
+                                    <ul id="available-modules"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overview-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Activity</h3>
+                            <i data-lucide="clock" class="card-icon"></i>
+                        </div>
+                        <div class="card-content">
+                            <div id="activity-log" class="activity-log">
+                                <!-- Activity items will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Surveillance Module -->
+            <div id="surveillance-module" class="module">
+                <div class="module-header">
+                    <h2 class="module-title">Surveillance Network</h2>
+                    <div class="module-controls">
+                        <button class="control-button">
+                            <i data-lucide="refresh-cw"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="surveillance-grid">
+                    <div class="camera-feed">
+                        <div class="feed-header">
+                            <h3>Live Camera Feeds</h3>
+                            <span class="feed-count">8 Active</span>
+                        </div>
+                        <div class="camera-grid">
+                            <div class="camera-item" data-camera="1">
+                                <div class="camera-placeholder">
+                                    <i data-lucide="video"></i>
+                                    <span>Camera 01 - Wayne Manor Entrance</span>
+                                </div>
+                                <div class="camera-status online">ONLINE</div>
+                            </div>
+                            <div class="camera-item" data-camera="2">
+                                <div class="camera-placeholder">
+                                    <i data-lucide="video"></i>
+                                    <span>Camera 02 - Batcave Main</span>
+                                </div>
+                                <div class="camera-status online">ONLINE</div>
+                            </div>
+                            <div class="camera-item" data-camera="3">
+                                <div class="camera-placeholder">
+                                    <i data-lucide="video"></i>
+                                    <span>Camera 03 - Gotham Streets</span>
+                                </div>
+                                <div class="camera-status online">ONLINE</div>
+                            </div>
+                            <div class="camera-item" data-camera="4">
+                                <div class="camera-placeholder">
+                                    <i data-lucide="video"></i>
+                                    <span>Camera 04 - GCPD Rooftop</span>
+                                </div>
+                                <div class="camera-status offline">OFFLINE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Database Module -->
+            <div id="database-module" class="module">
+                <div class="module-header">
+                    <h2 class="module-title">Criminal Database</h2>
+                    <div class="module-controls">
+                        <input type="search" placeholder="Search database..." class="search-input">
+                        <button class="control-button">
+                            <i data-lucide="search"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="database-content">
+                    <div class="database-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">1,247</span>
+                            <span class="stat-label">Active Cases</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5,892</span>
+                            <span class="stat-label">Archived Records</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">23</span>
+                            <span class="stat-label">High Priority</span>
+                        </div>
+                    </div>
+                    
+                    <div class="database-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Priority</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="database-records">
+                                <!-- Records will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Communications Module -->
+            <div id="communications-module" class="module">
+                <div class="module-header">
+                    <h2 class="module-title">Secure Communications</h2>
+                    <div class="module-controls">
+                        <button class="control-button">
+                            <i data-lucide="phone"></i>
+                            New Call
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="communications-grid">
+                    <div class="comm-panel">
+                        <h3>Active Channels</h3>
+                        <div class="channel-list">
+                            <div class="channel-item active">
+                                <div class="channel-info">
+                                    <span class="channel-name">GCPD Command</span>
+                                    <span class="channel-status">CONNECTED</span>
+                                </div>
+                                <button class="channel-button">
+                                    <i data-lucide="phone"></i>
+                                </button>
+                            </div>
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Robin Patrol</span>
+                                    <span class="channel-status">STANDBY</span>
+                                </div>
+                                <button class="channel-button">
+                                    <i data-lucide="phone"></i>
+                                </button>
+                            </div>
+                            <div class="channel-item">
+                                <div class="channel-info">
+                                    <span class="channel-name">Oracle Network</span>
+                                    <span class="channel-status">ENCRYPTED</span>
+                                </div>
+                                <button class="channel-button">
+                                    <i data-lucide="phone"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Module -->
+            <div id="analytics-module" class="module">
+                <div class="module-header">
+                    <h2 class="module-title">Crime Analytics</h2>
+                    <div class="module-controls">
+                        <select class="control-select">
+                            <option>Last 24 Hours</option>
+                            <option>Last Week</option>
+                            <option>Last Month</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="analytics-grid">
+                    <div class="chart-container">
+                        <h3>Crime Rate Trends</h3>
+                        <div class="chart-placeholder">
+                            <i data-lucide="trending-down"></i>
+                            <span>Crime rate decreased by 12% this week</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Module -->
+            <div id="security-module" class="module">
+                <div class="module-header">
+                    <h2 class="module-title">Security Center</h2>
+                    <div class="module-controls">
+                        <button class="control-button emergency">
+                            <i data-lucide="alert-triangle"></i>
+                            Emergency Protocol
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="security-grid">
+                    <div class="security-panel">
+                        <h3>Security Protocols</h3>
+                        <div class="protocol-list">
+                            <div class="protocol-item">
+                                <span class="protocol-name">Perimeter Defense</span>
+                                <span class="protocol-status active">ACTIVE</span>
+                            </div>
+                            <div class="protocol-item">
+                                <span class="protocol-name">Stealth Mode</span>
+                                <span class="protocol-status inactive">INACTIVE</span>
+                            </div>
+                            <div class="protocol-item">
+                                <span class="protocol-name">Lockdown Protocol</span>
+                                <span class="protocol-status inactive">INACTIVE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Access Denied Message -->
+            <div id="access-denied" class="access-denied hidden">
+                <div class="access-denied-content">
+                    <i data-lucide="shield-x" class="access-denied-icon"></i>
+                    <h2>ACCESS DENIED</h2>
+                    <p>Insufficient security clearance for this module.</p>
+                    <p>Contact system administrator to upgrade access level.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/modules.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
